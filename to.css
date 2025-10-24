@@ -1,0 +1,189 @@
+/* ===== THEME VARIABLES ===== */
+:root {
+  --bg: #f5f5f5;
+  --text: #222;
+  --container-bg: #fff;
+  --task-bg: #f1f1f1;
+  --primary: #667eea;
+  --accent: #764ba2;
+}
+
+/* Dark Theme */
+body.dark {
+  --bg: #0f2027;
+  --text: #eee;
+  --container-bg: rgba(255,255,255,0.08);
+  --task-bg: rgba(255,255,255,0.12);
+  --primary: #00c6ff;
+  --accent: #0072ff;
+}
+
+/* Neon Theme */
+body.neon {
+  --bg: #000;
+  --text: #fff;
+  --container-bg: rgba(255,255,255,0.05);
+  --task-bg: rgba(255,255,255,0.1);
+  --primary: #ff00cc;
+  --accent: #3333ff;
+}
+
+/* ===== GENERAL STYLES ===== */
+body {
+  font-family: "Poppins", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  transition: background 0.8s ease, color 0.8s ease;
+}
+
+/* Container */
+.todo-container {
+  width: 480px;
+  padding: 25px;
+  border-radius: 16px;
+  background: var(--container-bg);
+  backdrop-filter: blur(15px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+  transition: background 0.8s ease, transform 0.3s ease, box-shadow 0.8s ease;
+}
+.todo-container:hover { transform: translateY(-5px); }
+
+/* Title */
+h2 {
+  text-align: center;
+  margin-bottom: 8px;
+  font-size: 26px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transition: background 0.8s ease;
+}
+
+/* Task Counter */
+#taskCounter {
+  text-align: center;
+  margin-bottom: 18px;
+  font-size: 14px;
+}
+
+/* Theme Toggle */
+.theme-toggle {
+  text-align: center;
+  margin-bottom: 15px;
+}
+.theme-toggle button {
+  margin: 0 4px;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  background: var(--task-bg);
+  color: var(--text);
+  transition: background 0.5s ease, color 0.5s ease, transform 0.3s ease;
+}
+.theme-toggle button:hover {
+  background: var(--primary);
+  color: white;
+  transform: scale(1.1);
+}
+.theme-toggle button.active {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: white;
+  box-shadow: 0 0 10px var(--primary);
+}
+
+/* Inputs */
+.input-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+input, .date-input {
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  outline: none;
+  font-size: 14px;
+  flex: 1;
+  background: var(--task-bg);
+  color: var(--text);
+  transition: background 0.5s ease, color 0.5s ease, box-shadow 0.3s ease;
+}
+input:focus { box-shadow: 0 0 6px var(--primary); }
+
+#taskInput { flex: 2; }
+
+/* Buttons */
+button {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 15px;
+  cursor: pointer;
+  transition: all 0.3s ease, background 0.8s ease;
+}
+button:hover { transform: scale(1.05); }
+
+/* Filters */
+.filters {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+.filters button {
+  background: var(--task-bg);
+  color: var(--text);
+}
+.filters button.active {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: white;
+  transition: background 0.8s ease, color 0.8s ease;
+}
+
+/* Tasks */
+ul { list-style: none; padding: 0; margin: 0; }
+li {
+  padding: 12px;
+  margin-bottom: 10px;
+  border-radius: 12px;
+  background: var(--task-bg);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background 0.5s ease, transform 0.3s ease;
+}
+li:hover { transform: scale(1.02); }
+li.completed { text-decoration: line-through; opacity: 0.6; }
+
+/* Due Dates */
+.due-date { font-size: 12px; transition: color 0.5s ease, text-shadow 0.5s ease; }
+.overdue { color: #ff4b2b; text-shadow: 0 0 6px #ff4b2b; }
+.upcoming { color: #fddb3a; text-shadow: 0 0 6px #fddb3a; }
+
+/* Task Buttons */
+.btns button { font-size: 12px; padding: 5px 10px; border-radius: 6px; }
+.btn-complete { background: #2ecc71; }
+.btn-delete { background: #e63946; }
+
+/* Clear Button */
+.clear-btn {
+  width: 100%;
+  margin-top: 15px;
+  background: linear-gradient(135deg, #ff416c, #ff4b2b);
+  transition: background 0.8s ease, transform 0.3s ease;
+}
+.clear-btn:hover { transform: scale(1.05); }
+
+/* Fade Effect */
+.fade-theme {
+  transition: all 0.3s ease !important;
+  opacity: 0.6;
+}
